@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="description" content="Browse fictional fresher job listings by role and city.">
+  <title>Fresher Jobs · Pehla Kadam</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">pk</span> Pehla Kadam</div>
+      <span class="dataset">Fictional listings</span>
+    </div>
+  </header>
+  <main class="wrap" id="feed-page">
+    <div class="hero">
+      <div class="intro">
+        <h1>Fresher <em>jobs.</em></h1>
+        <p>Explore roles that accept candidates with zero or one year of experience.</p>
+      </div>
+      <div class="step-art" aria-hidden="true"><i></i><b></b><span></span></div>
+    </div>
+      <form class="filters" role="search" aria-label="Filter jobs" id="filters">
+        <div class="field">
+          <label for="query">Search by job title</label>
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="query" type="search" autocomplete="off" placeholder="e.g. Data Analyst">
+          </div>
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <select id="city"><option value="">All cities</option></select>
+        </div>
+      </form>
+    <section class="listings" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div>
+          <h2 id="results-title">Job listings</h2>
+          <p id="count" role="status">Loading jobs…</p>
+        </div>
+        <button type="button" id="clear" hidden>Clear filters</button>
+      </div>
+      <div class="grid" id="jobs"></div>
+      <div class="pagination" id="pagination" hidden>
+        <button type="button" id="previous">Previous</button>
+        <span id="page"></span>
+        <button type="button" id="next">Next</button>
+      </div>
+      <noscript>Enable JavaScript to browse the job listings.</noscript>
+    </section>
+  </main>
+  <main class="wrap" id="detail-page" aria-labelledby="detail-title" hidden>
+    <button type="button" id="close-detail">Back to listings</button>
+    <article class="detail-sheet">
+    <p id="detail-company"></p>
+    <h1 id="detail-title" tabindex="-1"></h1>
+    <section id="description">
+    <dl id="detail-facts"></dl>
+    <section id="role-guide">
+      <h2>About the role</h2><p id="role-summary"></p>
+      <h2>Typical responsibilities</h2><ul id="role-tasks"></ul>
+      <h2>Relevant skills</h2><ul id="role-skills"></ul>
+    </section>
+    </section>
+    <button type="button" id="apply-job">Apply</button>
+    <form id="application-form" hidden>
+      <h2 tabindex="-1" id="form-title">Your application</h2>
+      <p>Saved in this browser only.</p>
+      <label for="applicant-name">Full name</label>
+      <input id="applicant-name" name="name" autocomplete="name" maxlength="100" required pattern=".*\S.*">
+      <label for="applicant-email">Email</label>
+      <input id="applicant-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <button type="submit">Save application</button>
+    </form>
+    <p id="application-status" role="status"></p>
+    </article>
+  </main>
+</body>
+</html>

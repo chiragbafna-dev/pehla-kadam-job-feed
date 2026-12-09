@@ -1,0 +1,6 @@
+- Experience parsing read the final number in a range and dropped eligible freshers.
+- City aliases and duplicate keys depended on capitalization.
+- I used the lowest experience number and normalized city and duplicate keys.
+- I kept the first duplicate and discarded the old comparisons.
+- I chose the frontend track and dropped the earlier API draft from this submission.
+- The page filters the cleaned listings by city and title and sorts newest first.
